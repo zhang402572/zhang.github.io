@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>宝贝识别</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 200px;
+    }
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    #result {
+
+      margin-top: 20px;
+    }
+
+    #song-player {
+
+      margin-top: 20px;
+      display: none; /* 初始隐藏，匹配后显示 */
+    }
+  </style>
+</head>
+<body>
+  <h1>请输入信息</h1>
+  <label for="parentName">你的姓名：</label>
+  <input type="text" id="parentName" placeholder="输入你的姓名" />
+  <br />
+  <label for="childName">你孩子的姓名：</label>
+  <input type="text" id="childName" placeholder="输入孩子的姓名" />
+  <br />
+  <button onclick="checkName()">提交</button>
+
+  <div id="result"></div>
+  <div id="image-container" style="display: none; margin-top: 20px;">
+    <img id="childImage" src="zhangxu.jpg" alt="张旭的照片" style="max-width: 500px;" />
+    <p>你的宝贝，珍惜!</p>
+  </div>
+  <div id="song-player">
+    <!-- 这里用HTML5音频标签播放歌曲，需要准备《世上只有妈妈好》的音频文件（比如mp3） -->
+    <audio controls autoplay>
+      <source src="shishangzhiyoumamahao.mp3" type="audio/mpeg" />
+      你的浏览器不支持音频播放，请更换浏览器。
+    </audio>
+  </div>
+
+  <script>
+    function checkName() {
+      const parentName = document.getElementById("parentName").value.trim();
+      const childName = document.getElementById("childName").value.trim();
+      const resultDiv = document.getElementById("result");
+      const imageContainer = document.getElementById("image-container");
+      const songPlayer = document.getElementById("song-player");
+
+      if (childName === "张旭") {
+        resultDiv.innerHTML = `欢迎你，${parentName}!孩子姓名匹配成功~`;
+        imageContainer.style.display = "block"; // 显示照片
+        songPlayer.style.display = "block"; // 显示并播放歌曲
+      } else {
+        resultDiv.innerHTML = "孩子姓名不匹配，请检查输入~";
+        imageContainer.style.display = "none";
+        songPlayer.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
